@@ -1,0 +1,20 @@
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/Zap-Zaporium/Zap-is-Me/refs/heads/main/Zaporium.lua"))()
+
+local myWindow = library:CreateWindow("My Awesome Script")
+
+myWindow:AddToggle({
+    text = "Enable Feature",
+    flag = "MyFeature",
+    state = false,
+    callback = function(state)
+        if state then
+            -- الكود يشتغل هنا لما الزر يتفتح
+            game:GetService("ReplicatedStorage")
+            :WaitForChild("Events")
+            :WaitForChild("Shop")
+            :FireServer(-999999999999, "RadioactiveSoaker", "Item4")
+        end
+    end
+})
+
+library:Init()
